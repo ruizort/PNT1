@@ -1,0 +1,28 @@
+﻿@model Instituto.C.Models.Inscripcion
+
+@{
+    ViewData["Title"] = "Detalle de Inscripción";
+}
+
+<h1>Detalle de Inscripción</h1>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-4">Alumno</dt>
+        <dd class="col-sm-8">@Model.Alumno?.NumeroMatricula - @Model.Alumno?.Nombre @Model.Alumno?.Apellido</dd>
+
+        <dt class="col-sm-4">Materia Cursada</dt>
+        <dd class="col-sm-8">@Model.MateriaCursada?.CodigoCursada</dd>
+
+        <dt class="col-sm-4">Fecha de Inscripción</dt>
+        <dd class="col-sm-8">@Model.FechaInscripcion.ToShortDateString()</dd>
+
+        <dt class="col-sm-4">Activa</dt>
+        <dd class="col-sm-8">@(Model.Activa ? "Sí" : "No")</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-alumnoId="@Model.AlumnoId" asp-route-materiaCursadaId="@Model.MateriaCursadaId">Editar</a> |
+    <a asp-action="Index">Volver a la lista</a>
+</div>

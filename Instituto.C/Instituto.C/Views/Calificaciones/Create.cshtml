@@ -1,0 +1,62 @@
+﻿@model Instituto.C.Models.Calificacion
+
+@{
+    ViewData["Title"] = "Crear Calificación";
+}
+
+<h1>Crear Calificación</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Fecha oculta -->
+            <input asp-for="Fecha" type="hidden" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")" />
+
+            <!-- Nota (select) -->
+            <div class="form-group">
+                <label asp-for="Nota" class="control-label"></label>
+                <select asp-for="Nota" class="form-control" asp-items="ViewBag.Notas"></select>
+                <span asp-validation-for="Nota" class="text-danger"></span>
+            </div>
+
+            <!-- Alumno (texto plano + hidden) -->
+            <div class="form-group">
+                <label><strong>Alumno:</strong></label>
+                <p>@ViewBag.AlumnoNombre</p>
+                <input asp-for="AlumnoId" type="hidden" value="@ViewBag.AlumnoIdValor" />
+            </div>
+
+            <!-- Materia (texto plano + hidden) -->
+            <div class="form-group">
+                <label><strong>Materia:</strong></label>
+                <p>@ViewBag.MateriaNombre</p>
+                <input asp-for="MateriaCursadaId" type="hidden" value="@ViewBag.MateriaCursadaIdValor" />
+            </div>
+
+            <!-- Profesor oculto -->
+            <input asp-for="ProfesorId" type="hidden" value="@ViewBag.ProfesorIdValor" />
+
+            <!-- Botones -->
+            <div class="form-group mt-3">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+
+
+
+
+
+
